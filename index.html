@@ -1,0 +1,1130 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H4xscripts Hub Key</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #080506;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%, #351018 0%, transparent 55%),
+        linear-gradient(135deg, #080506, #160609, #080506);
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    background-image:
+        linear-gradient(#ff263b22 1px, transparent 1px),
+        linear-gradient(90deg, #ff263b22 1px, transparent 1px);
+    background-size: 45px 45px;
+    animation: gridMove 15s linear infinite;
+}
+
+@keyframes gridMove {
+    to { background-position: 45px 45px; }
+}
+
+.orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    background: #ff153c;
+    opacity: .2;
+    animation: orbMove 9s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    top: -100px;
+    left: -100px;
+}
+
+.orb.two {
+    right: -120px;
+    bottom: -100px;
+    animation-delay: -4s;
+}
+
+@keyframes orbMove {
+    from { transform: translate(0,0) scale(.8); }
+    to { transform: translate(100px,80px) scale(1.3); }
+}
+
+/* PARTICLES */
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ff4965;
+    box-shadow: 0 0 10px #ff1744;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+    20%,80% { opacity: .8; }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* SNOW */
+.snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.snowflake {
+    position: absolute;
+    top: -35px;
+    color: white;
+    text-shadow: 0 0 5px white, 0 0 12px #a9dcff;
+    animation: smoothSnow linear infinite;
+    will-change: transform;
+}
+
+.snowflake.red {
+    color: #ff5575;
+    text-shadow: 0 0 6px #ff1744, 0 0 15px #ff1744;
+}
+
+@keyframes smoothSnow {
+    0% {
+        transform: translate3d(0,-40px,0) rotate(0deg);
+        opacity: 0;
+    }
+    8% { opacity: .9; }
+    50% {
+        transform: translate3d(var(--drift),50vh,0) rotate(180deg);
+        opacity: .85;
+    }
+    100% {
+        transform: translate3d(calc(var(--drift) * -0.5),110vh,0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN CARD */
+.wrapper {
+    position: relative;
+    z-index: 5;
+    width: min(420px, 90%);
+    opacity: 0;
+    transform: translateY(30px) scale(.94);
+    filter: blur(10px);
+    transition:
+        opacity 1.1s cubic-bezier(.16,1,.3,1),
+        transform 1.1s cubic-bezier(.16,1,.3,1),
+        filter 1.1s ease;
+}
+
+.wrapper.page-ready {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+.card {
+    position: relative;
+    padding: 35px 25px;
+    border-radius: 24px;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1c0c10, #0d080a 65%);
+    border: 1px solid #ff254b66;
+    box-shadow:
+        0 0 30px #ff123522,
+        0 0 80px #ff123511,
+        inset 0 0 30px #ff12330b;
+    animation: cardGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes cardGlow {
+    to {
+        box-shadow:
+            0 0 55px #ff123544,
+            inset 0 0 30px #ff123318;
+    }
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff3155, white, transparent);
+    animation: topSweep 4s linear infinite;
+}
+
+@keyframes topSweep {
+    to { left: 150%; }
+}
+
+/* LOGO */
+.logo-area {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+}
+
+.logo-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-top-color: #ff3155;
+    border-bottom-color: #ff3155;
+    border-radius: 50%;
+    animation: ringSpin 5s linear infinite;
+    box-shadow: 0 0 15px #ff174455;
+}
+
+.logo-ring.second {
+    inset: 8px;
+    border-top-color: white;
+    border-bottom-color: #ff3155;
+    animation-direction: reverse;
+    animation-duration: 7s;
+}
+
+@keyframes ringSpin {
+    to { transform: rotate(360deg); }
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 15px #ff1744, 0 0 35px #ff1744;
+    animation: logoPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoPulse {
+    to { text-shadow: 0 0 25px #ff1744, 0 0 50px #ff1744; }
+}
+
+/* TITLE */
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(23px, 6vw, 29px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #fff, #ff526c, #fff);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: titleShine 4s linear infinite;
+}
+
+@keyframes titleShine {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    color: #a99ba0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 9px;
+    margin-bottom: 28px;
+}
+
+/* KEY */
+.timer {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    color: #ff9aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.key-label {
+    text-align: left;
+    color: #ff8497;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.key-box {
+    position: relative;
+    padding: 18px 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #080507;
+    border: 1px solid #ff315577;
+    box-shadow: 0 0 20px #ff174422;
+    animation: keyFloat 3s ease-in-out infinite;
+}
+
+@keyframes keyFloat {
+    50% { transform: translateY(-3px); }
+}
+
+.key-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, #ff315522 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: keyShine 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes keyShine {
+    to { transform: translateX(100%); }
+}
+
+.key-text {
+    position: relative;
+    z-index: 1;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: 700;
+    color: white;
+    letter-spacing: .5px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 12px #ff3155;
+}
+
+/* COPY BUTTON */
+.copy-btn {
+    position: relative;
+    width: 100%;
+    margin-top: 17px;
+    padding: 16px;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    background: linear-gradient(110deg, #a90026, #ff1744, #a90026);
+    background-size: 200%;
+    box-shadow: 0 0 22px #ff174455;
+    transition: transform .2s, box-shadow .2s;
+    animation: buttonGradient 4s linear infinite;
+}
+
+@keyframes buttonGradient {
+    to { background-position: 200% center; }
+}
+
+.copy-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #ffffff55, transparent);
+    transform: skewX(-20deg);
+    animation: buttonSweep 3s infinite;
+}
+
+@keyframes buttonSweep {
+    to { left: 150%; }
+}
+
+.copy-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px #ff174499;
+}
+
+.copy-btn:active {
+    transform: scale(.97);
+}
+
+.status {
+    min-height: 18px;
+    margin-top: 13px;
+    font-size: 11px;
+    color: #ff8295;
+    letter-spacing: 1px;
+}
+
+.footer {
+    margin-top: 20px;
+    color: #65575b;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   NEW SMOOTH LOADING SCREEN
+================================= */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #3a0b19 0%, #17060b 45%, #080506 85%);
+    transition:
+        opacity 1.2s cubic-bezier(.65,0,.35,1),
+        visibility 1.2s;
+}
+
+.loading-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-aura {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: #ff1744;
+    filter: blur(110px);
+    opacity: .18;
+    animation: auraPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes auraPulse {
+    to {
+        transform: scale(1.4);
+        opacity: .32;
+    }
+}
+
+.loading-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ff315508 1px, transparent 1px),
+        linear-gradient(90deg, #ff315508 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 12s linear infinite;
+}
+
+.loading-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: loadingEnter 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes loadingEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(.85);
+        filter: blur(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* LOADING LOGO */
+.loading-logo-area {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 30px;
+}
+
+.loading-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-top-color: #ff3155;
+    border-right-color: #ff315577;
+    border-bottom-color: #ff1744;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ff174422;
+    animation: loadingSpin 3s linear infinite;
+}
+
+.loading-ring.second {
+    inset: 12px;
+    border-top-color: white;
+    border-bottom-color: #ff1744;
+    animation-direction: reverse;
+    animation-duration: 4s;
+}
+
+.loading-ring.third {
+    inset: 25px;
+    border-left-color: #ff3155;
+    border-right-color: #ff3155;
+    animation-duration: 5s;
+}
+
+@keyframes loadingSpin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: white;
+    text-shadow:
+        0 0 15px #ff1744,
+        0 0 35px #ff1744,
+        0 0 60px #ff1744;
+    animation: loadingLogoPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes loadingLogoPulse {
+    to {
+        transform: scale(1.08);
+        text-shadow:
+            0 0 25px #ff1744,
+            0 0 55px #ff1744,
+            0 0 90px #ff1744;
+    }
+}
+
+/* LOADING TITLE */
+.loading-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(16px, 5vw, 21px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: white;
+    text-shadow: 0 0 15px #ff174455;
+}
+
+.loading-subtitle {
+    margin-top: 12px;
+    color: #ff8295;
+    font-size: 10px;
+    letter-spacing: 3px;
+    animation: subtitleBlink 2s ease-in-out infinite;
+}
+
+@keyframes subtitleBlink {
+    50% { opacity: .45; }
+}
+
+/* PROGRESS BAR */
+.loading-progress-area {
+    width: min(250px, 75%);
+    margin-top: 35px;
+}
+
+.loading-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 11px;
+    color: #bda5ab;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.loading-percent {
+    color: #ff526c;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 5px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff17;
+    box-shadow: inset 0 0 5px #000;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #a90026, #ff3155, white);
+    box-shadow: 0 0 15px #ff1744;
+    position: relative;
+    will-change: width;
+}
+
+.loading-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, white, transparent);
+    animation: progressShine 1.2s linear infinite;
+}
+
+@keyframes progressShine {
+    to { transform: translateX(100%); }
+}
+
+.loading-bottom {
+    margin-top: 25px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #72515b;
+}
+
+/* RESPONSIVE */
+@media (max-width: 380px) {
+    .card { padding: 32px 18px; }
+    .subtitle { letter-spacing: 2px; }
+    .loading-logo-area {
+        width: 125px;
+        height: 125px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+
+    <div class="loading-aura"></div>
+    <div class="loading-grid"></div>
+
+    <div class="loading-content">
+
+        <div class="loading-logo-area">
+            <div class="loading-ring"></div>
+            <div class="loading-ring second"></div>
+            <div class="loading-ring third"></div>
+            <div class="loading-logo">H</div>
+        </div>
+
+        <div class="loading-title">H4XSCRIPTS HUB</div>
+
+        <div class="loading-subtitle" id="loadingSubtitle">
+            INITIALIZING KEY SYSTEM...
+        </div>
+
+        <div class="loading-progress-area">
+
+            <div class="loading-info">
+                <span>LOADING SYSTEM</span>
+                <span class="loading-percent" id="loadingPercent">0%</span>
+            </div>
+
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+
+        </div>
+
+        <div class="loading-bottom">
+            PREMIUM ACCESS • SECURE SYSTEM
+        </div>
+
+    </div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="background">
+    <div class="grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="particles" id="particles"></div>
+<div class="snow-container" id="snow"></div>
+
+<!-- MAIN CONTENT -->
+<div class="wrapper" id="mainContent">
+
+    <div class="card">
+
+        <div class="timer" id="timer">24:00:00</div>
+
+        <div class="logo-area">
+            <div class="logo-ring"></div>
+            <div class="logo-ring second"></div>
+            <div class="logo">H</div>
+        </div>
+
+        <h1>H4xscripts Hub</h1>
+
+        <div class="subtitle">
+            KEY SYSTEM • ACCESS PANEL
+        </div>
+
+        <div class="key-label">
+            YOUR ACCESS KEY
+        </div>
+
+        <div class="key-box">
+            <div class="key-text" id="keyText">Loading...</div>
+        </div>
+
+        <button class="copy-btn" id="copyBtn">
+            COPY KEY
+        </button>
+
+        <div class="status" id="status"></div>
+
+        <div class="footer">
+            H4XSCRIPTS • PREMIUM ACCESS
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+/* =================================
+   KEY CONFIGURATION
+================================= */
+
+const PREFIX = "H4xscriptsKey";
+const SUFFIX = "jw";
+const RANDOM_LENGTH = 19;
+const KEY_DURATION = 24 * 60 * 60 * 1000;
+
+const STORAGE_NAME = "h4xscripts_key_data";
+
+const characters =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+/* RANDOM CHARACTERS */
+function randomChars(length) {
+    const values = new Uint32Array(length);
+    crypto.getRandomValues(values);
+
+    return Array.from(values, value => {
+        return characters[value % characters.length];
+    }).join("");
+}
+
+/* CREATE KEY */
+function createKey() {
+    return PREFIX + randomChars(RANDOM_LENGTH) + SUFFIX;
+}
+
+/* =================================
+   PERSISTENT 24H KEY SYSTEM
+================================= */
+
+let currentKey = "";
+let expiresAt = 0;
+
+function saveKeyData() {
+    localStorage.setItem(STORAGE_NAME, JSON.stringify({
+        key: currentKey,
+        expiresAt: expiresAt
+    }));
+}
+
+function generateNewKey() {
+    currentKey = createKey();
+    expiresAt = Date.now() + KEY_DURATION;
+
+    saveKeyData();
+
+    document.getElementById("keyText").textContent = currentKey;
+
+    updateTimer();
+
+    console.log("New key generated:", currentKey);
+}
+
+function loadKeyData() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_NAME)
+        );
+
+        if (
+            saved &&
+            typeof saved.key === "string" &&
+            saved.key.length === 34 &&
+            saved.key.startsWith(PREFIX) &&
+            saved.key.endsWith(SUFFIX) &&
+            Number.isFinite(saved.expiresAt) &&
+            saved.expiresAt > Date.now()
+        ) {
+            currentKey = saved.key;
+            expiresAt = saved.expiresAt;
+
+            document.getElementById("keyText").textContent =
+                currentKey;
+
+            return;
+        }
+
+    } catch (error) {
+        console.warn("Key data invalid. Creating new key.");
+    }
+
+    generateNewKey();
+}
+
+/* UPDATE COUNTDOWN */
+function updateTimer() {
+
+    const remaining = expiresAt - Date.now();
+
+    if (remaining <= 0) {
+
+        // AUTOMATICALLY CREATE A NEW KEY
+        generateNewKey();
+
+        return;
+    }
+
+    const hours = Math.floor(remaining / 3600000);
+
+    const minutes = Math.floor(
+        (remaining % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+        (remaining % 60000) / 1000
+    );
+
+    document.getElementById("timer").textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+/* INITIALIZE KEY */
+loadKeyData();
+
+/* CHECK EXPIRATION REGULARLY */
+setInterval(updateTimer, 250);
+
+/* =================================
+   COPY KEY
+================================= */
+
+document.getElementById("copyBtn").addEventListener(
+    "click",
+    async () => {
+
+        const status = document.getElementById("status");
+
+        try {
+
+            await navigator.clipboard.writeText(currentKey);
+
+            status.textContent =
+                "✓ KEY COPIED SUCCESSFULLY!";
+
+        } catch (error) {
+
+            const textArea = document.createElement("textarea");
+
+            textArea.value = currentKey;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+
+                const success = document.execCommand("copy");
+
+                status.textContent = success
+                    ? "✓ KEY COPIED SUCCESSFULLY!"
+                    : "PLEASE COPY KEY MANUALLY";
+
+            } catch (e) {
+
+                status.textContent =
+                    "PLEASE COPY KEY MANUALLY";
+            }
+
+            textArea.remove();
+        }
+
+        setTimeout(() => {
+            status.textContent = "";
+        }, 2500);
+
+    }
+);
+
+/* =================================
+   BACKGROUND PARTICLES
+================================= */
+
+const particleBox = document.getElementById("particles");
+
+for (let i = 0; i < 75; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.animationDuration =
+        (7 + Math.random() * 13) + "s";
+
+    particle.style.animationDelay =
+        (-Math.random() * 20) + "s";
+
+    particle.style.opacity = Math.random();
+
+    particleBox.appendChild(particle);
+}
+
+/* =================================
+   FALLING SNOW
+================================= */
+
+const snowContainer = document.getElementById("snow");
+
+const snowSymbols = ["❄", "❅", "❆", "✧", "✦"];
+
+for (let i = 0; i < 85; i++) {
+
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+
+    if (i % 6 === 0) {
+        snow.classList.add("red");
+    }
+
+    snow.textContent =
+        snowSymbols[
+            Math.floor(Math.random() * snowSymbols.length)
+        ];
+
+    const size = 7 + Math.random() * 17;
+    const duration = 8 + Math.random() * 12;
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = size + "px";
+    snow.style.animationDuration = duration + "s";
+    snow.style.animationDelay = (-Math.random() * duration) + "s";
+
+    snow.style.setProperty(
+        "--drift",
+        (Math.random() * 100 - 50) + "px"
+    );
+
+    snowContainer.appendChild(snow);
+}
+
+/* =================================
+   SMOOTH LOADING ENGINE
+================================= */
+
+const loadingScreen =
+    document.getElementById("loadingScreen");
+
+const loadingProgress =
+    document.getElementById("loadingProgress");
+
+const loadingPercent =
+    document.getElementById("loadingPercent");
+
+const loadingSubtitle =
+    document.getElementById("loadingSubtitle");
+
+const mainContent =
+    document.getElementById("mainContent");
+
+const loadingMessages = [
+    "INITIALIZING KEY SYSTEM...",
+    "LOADING PREMIUM INTERFACE...",
+    "PREPARING ACCESS KEY...",
+    "CONNECTING SYSTEM...",
+    "SYSTEM READY!"
+];
+
+const loadingDuration = 3200;
+
+let loadingStart = 0;
+let animationStarted = false;
+let loadingFinished = false;
+
+/* SMOOTH EASING */
+function easeInOutCubic(value) {
+
+    return value < 0.5
+        ? 4 * value * value * value
+        : 1 - Math.pow(-2 * value + 2, 3) / 2;
+}
+
+/* ANIMATE LOADING */
+function animateLoading(timestamp) {
+
+    if (!loadingStart) {
+        loadingStart = timestamp;
+    }
+
+    const elapsed = timestamp - loadingStart;
+
+    const rawProgress = Math.min(
+        elapsed / loadingDuration,
+        1
+    );
+
+    const easedProgress = easeInOutCubic(rawProgress);
+
+    const percent = Math.floor(easedProgress * 100);
+
+    // UPDATE BAR
+    loadingProgress.style.width = percent + "%";
+
+    // UPDATE NUMBER
+    loadingPercent.textContent = percent + "%";
+
+    // UPDATE TEXT
+    if (percent < 20) {
+        loadingSubtitle.textContent = loadingMessages[0];
+    } else if (percent < 45) {
+        loadingSubtitle.textContent = loadingMessages[1];
+    } else if (percent < 70) {
+        loadingSubtitle.textContent = loadingMessages[2];
+    } else if (percent < 99) {
+        loadingSubtitle.textContent = loadingMessages[3];
+    } else {
+        loadingSubtitle.textContent = loadingMessages[4];
+    }
+
+    if (rawProgress < 1) {
+
+        requestAnimationFrame(animateLoading);
+
+    } else {
+
+        loadingPercent.textContent = "100%";
+        loadingProgress.style.width = "100%";
+
+        finishLoading();
+    }
+}
+
+/* FINISH LOADING */
+function finishLoading() {
+
+    if (loadingFinished) return;
+
+    loadingFinished = true;
+
+    loadingSubtitle.textContent = "SYSTEM READY!";
+
+    // Small pause at 100%
+    setTimeout(() => {
+
+        // Fade out loading screen
+        loadingScreen.classList.add("hide");
+
+        // Smoothly reveal main interface
+        mainContent.classList.add("page-ready");
+
+        // Remove loading screen after transition
+        setTimeout(() => {
+
+            loadingScreen.style.display = "none";
+
+        }, 1300);
+
+    }, 450);
+}
+
+/* START LOADING AFTER PAGE IS READY */
+function startLoading() {
+
+    if (animationStarted) return;
+
+    animationStarted = true;
+
+    requestAnimationFrame(animateLoading);
+}
+
+if (document.readyState === "complete") {
+
+    startLoading();
+
+} else {
+
+    window.addEventListener("load", startLoading, {
+        once: true
+    });
+}
+
+/* =================================
+   FINISH
+================================= */
+
+</script>
+
+</body>
+</html>
